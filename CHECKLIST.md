@@ -4,5 +4,10 @@ This repo is the module that runs AI sessions: state machine, restart, automatic
 
 - [ ] AI-4: session state machine, restart of an instance and of an account, automatic handoff, tasks passed to fs-tasks (no UI) - waits for AI-2 (Claude Code bridge) and AI-3a/AI-3b (person and account objects)
 - [ ] AI-5: format kinds `claude-md`, `agents-md` and `agent-skill`: import first data files and export them back (no storage code) - waits for AI-3a (person object) and the format directory
+- [ ] AI-7: Anthropic API adapter with the conformance kit green - waits for AI-1 (LLM contract); AI-0 may replace this repo by a pinned existing crate behind our trait; the user decides whether the API path is wanted (moved here from fs-lib-llm-anthropic, 25.12.)
+- [ ] AI-7: OpenAI API adapter with the conformance kit green - waits for AI-1 (LLM contract); AI-0 may replace this repo by a pinned existing crate behind our trait; the user decides whether the API path is wanted (moved here from fs-lib-llm-openai, 25.12.)
+- [ ] 21.12. OpenAI-compatible adapter · Covers OpenAI and compatible local servers (llama.cpp, Qwen, vLLM) (moved here from fs-lib-llm-openai, 25.12.)
+- [ ] AI-2: bridge to Claude Code (subscription path) with the conformance kit green - waits for AI-1 (LLM contract in fs-kernel-interfaces) (moved here from fs-lib-llm-claude-code, 25.12.)
+- [ ] 21.12. Claude Code bridge adapter for subscription use · Drives the installed Claude Code headless as a transport; deleted when no longer needed (moved here from fs-lib-llm-claude-code, 25.12.)
 
 Prepared with the help of an AI assistant (Claude).
