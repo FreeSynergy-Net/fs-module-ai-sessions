@@ -23,6 +23,10 @@ impl InstanceRef {
     }
 }
 
+/// `done` was called while no restart was under way.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NothingInFlight;
+
 /// A restart of every instance of an account, in order, one in flight at a time.
 #[derive(Debug)]
 pub struct RestartAll {
@@ -64,9 +68,9 @@ impl RestartAll {
     /// The instance in flight is ready again (its own handoff is done); the next one may start.
     ///
     /// # Errors
-    /// Nothing is in flight.
-    pub fn done(&mut self) -> Result<InstanceRef, &'static str> {
-        self.current.take().ok_or("no restart is under way")
+    /// [`NothingInFlight`]: no restart is under way.
+    pub fn done(&mut self) -> Result<InstanceRef, NothingInFlight> {
+        self.current.take().ok_or(NothingInFlight)
     }
 
     /// Whether every instance has been restarted.

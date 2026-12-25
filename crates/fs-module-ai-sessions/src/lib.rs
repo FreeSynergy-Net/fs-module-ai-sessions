@@ -27,6 +27,6 @@ mod stage;
 pub use event::Event;
 pub use facts::Facts;
 pub use refusal::Refusal;
-pub use restart::{InstanceRef, RestartAll};
+pub use restart::{InstanceRef, NothingInFlight, RestartAll};
 pub use session::Session;
 pub use stage::{Stage, StageName};

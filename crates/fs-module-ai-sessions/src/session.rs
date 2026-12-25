@@ -52,7 +52,7 @@ impl Session {
         event: Event,
         clock: &dyn Clock,
         cache_ends: Option<Utc>,
-        margin_ms: i64,
+        margin_ms: u64,
     ) -> Result<StageName, Refusal> {
         let facts = Facts {
             now: clock.now(),
@@ -61,18 +61,19 @@ impl Session {
             written_since_handoff: self.written_since_handoff,
         };
         let mut next = self.stage.on(event, &facts)?;
-        // what changed in the session itself: a finished turn is something written; a stored handoff empties it
-        match event {
-            Event::TurnEnded => self.written_since_handoff = true,
-            Event::HandoffStored => self.written_since_handoff = false,
-            _ => {}
-        }
         // a restart ends at Cleared: the instance is ready again in the same step
         if next.name() == StageName::Cleared && event != Event::Tick {
             let settled = next.on(Event::Tick, &facts)?;
             if settled.name() == StageName::Ready {
                 next = settled;
             }
+        }
+        // what changed in the session itself, only after every step has been accepted: a finished turn is something written; a
+        // stored handoff empties it
+        match event {
+            Event::TurnEnded => self.written_since_handoff = true,
+            Event::HandoffStored => self.written_since_handoff = false,
+            _ => {}
         }
         self.stage = next;
         Ok(self.stage.name())

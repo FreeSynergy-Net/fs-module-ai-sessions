@@ -4,9 +4,10 @@
 use fs_kernel_types::{FixedClock, Utc};
 use fs_module_ai_sessions::{Event, InstanceRef, Refusal, RestartAll, Session, StageName};
 
-const MARGIN: i64 = 60_000;
+const MARGIN: u64 = 60_000;
 /// The cache of the last turn ends at 10 minutes.
 const END: i64 = 600_000;
+const MARGIN_I: i64 = 60_000;
 
 fn at(ms: i64) -> FixedClock {
     FixedClock::at(Utc::from_millis(ms))
@@ -40,16 +41,19 @@ fn t1_ready_working_idle_and_back() {
 fn t2_the_timer_moves_idle_to_handoff_due_only_near_the_cache_end_and_only_when_written() {
     let mut s = idle();
     // far from the end: nothing happens
-    assert_eq!(ok(&mut s, Event::Tick, END - MARGIN - 1), StageName::Idle);
+    assert_eq!(ok(&mut s, Event::Tick, END - MARGIN_I - 1), StageName::Idle);
     // inside the margin and something was written: the handoff is due
-    assert_eq!(ok(&mut s, Event::Tick, END - MARGIN), StageName::HandoffDue);
+    assert_eq!(
+        ok(&mut s, Event::Tick, END - MARGIN_I),
+        StageName::HandoffDue
+    );
 }
 
 #[test]
 fn t3_a_stored_handoff_empties_the_written_flag_and_a_new_session_fills_it_again() {
     let mut s = idle();
-    ok(&mut s, Event::Tick, END - MARGIN);
-    ok(&mut s, Event::HandoffTurnSent, END - MARGIN);
+    ok(&mut s, Event::Tick, END - MARGIN_I);
+    ok(&mut s, Event::HandoffTurnSent, END - MARGIN_I);
     assert_eq!(
         ok(&mut s, Event::HandoffStored, END - 1_000),
         StageName::Cleared
@@ -77,13 +81,13 @@ fn t4_the_cache_clock_never_fires_without_a_cache_end() {
 #[test]
 fn t5_handoff_due_goes_through_handing_off_to_cleared_and_a_new_session_starts() {
     let mut s = idle();
-    ok(&mut s, Event::Tick, END - MARGIN);
+    ok(&mut s, Event::Tick, END - MARGIN_I);
     assert_eq!(
         go(&mut s, Event::Message, END - 1),
         Err(Refusal::HandoffFirst)
     );
     assert_eq!(
-        ok(&mut s, Event::HandoffTurnSent, END - MARGIN),
+        ok(&mut s, Event::HandoffTurnSent, END - MARGIN_I),
         StageName::HandingOff
     );
     assert_eq!(go(&mut s, Event::Message, END), Err(Refusal::Busy));
@@ -107,7 +111,7 @@ fn t6_stop_never_asks_for_a_handoff() {
     let mut a = idle();
     assert_eq!(ok(&mut a, Event::StopPressed, 2_000), StageName::Stopping);
     let mut b = idle();
-    ok(&mut b, Event::Tick, END - MARGIN);
+    ok(&mut b, Event::Tick, END - MARGIN_I);
     assert_eq!(ok(&mut b, Event::StopPressed, END), StageName::Stopping);
     assert_eq!(
         go(&mut Session::new(), Event::StopPressed, 0),
@@ -178,5 +182,9 @@ fn t11_restart_all_is_one_after_the_other_each_once() {
     assert_eq!(all.done(), Ok(b));
     assert!(all.finished());
     assert_eq!(all.start_next(), None);
-    assert!(all.done().is_err(), "nothing in flight");
+    assert_eq!(
+        all.done(),
+        Err(fs_module_ai_sessions::NothingInFlight),
+        "nothing in flight"
+    );
 }
