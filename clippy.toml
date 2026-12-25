@@ -1,0 +1,2 @@
+# Proper names used in docs; without this clippy::pedantic wants backticks around them.
+doc-valid-idents = ["..", "HandoffDue", "HandingOff", "CacheLife", "StopReason", "JSContact", "JSCalendar", "FreeSynergy", "CardDAV", "vCard", "iCalendar", "UUIDv7", "UTCDateTime", "LocalDateTime", "PatchObject", "AsyncAPI", "MessageFormat"]

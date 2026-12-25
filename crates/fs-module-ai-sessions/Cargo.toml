@@ -1,0 +1,12 @@
+[package]
+name = "fs-module-ai-sessions"
+description = "FreeSynergy module ai-sessions: the life of an AI instance's session (the core: states, transitions, the handoff clock, restart of an account one by one); no transport, no account data, no user interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+fs-kernel-types.workspace = true
