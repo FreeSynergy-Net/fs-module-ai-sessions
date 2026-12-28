@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>net.freesynergy.modules.AiSessions</id>
+  <extends>net.freesynergy.Starter</extends>
+  <name>AI sessions</name>
+  <summary>FreeSynergy module ai-sessions: the sessions of AI instances, their state and the holder's words to send, stop and restart</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <description>
+    <p>The kind AiSession is read through the object host; the state changes only through the holder's words of the module. Working version, only lightly tested, may change.</p>
+  </description>
+  <url type="homepage">https://github.com/FreeSynergy-Net/fs-module-ai-sessions</url>
+  <custom>
+    <value key="fs:provides">ai-sessions@0.1.0</value>
+    <value key="fs:needs">person@~0.7.0</value>
+  </custom>
+  <releases>
+    <release version="0.1.0"/>
+  </releases>
+</component>

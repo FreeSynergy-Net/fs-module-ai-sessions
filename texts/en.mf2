@@ -1,0 +1,14 @@
+# Words of the AI sessions module (Unicode MessageFormat 2). German file: card (helper translation).
+ai-sessions.session = AI session
+ai-sessions.name = Name
+ai-sessions.instance = AI instance
+ai-sessions.account = AI account
+ai-sessions.message = Message
+ai-sessions.stage = State
+ai-sessions.last-handoff = Last handoff
+ai-sessions.turns-since-handoff = Turns since the last handoff
+ai-sessions.cache-end = End of the cache
+ai-sessions.cmd.send = Send a message to the instance
+ai-sessions.cmd.stop = Stop the instance now
+ai-sessions.cmd.restart = Restart the instance (handoff, clear, back under the same name)
+ai-sessions.cmd.restart-all = Restart every instance of the account, one after the other

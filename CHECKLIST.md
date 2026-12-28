@@ -12,3 +12,5 @@ This repo is the module that runs AI sessions: state machine, restart, automatic
 
 Prepared with the help of an AI assistant (Claude).
 - [ ] First landing: standard files (check, release and windows callers, `.fs` manifest, the standard check) are the first-landing step of the tool; this head adds the code only.
+- [ ] AI-4 head 2, part b (28.12.2026): the natives of the namespace `ai-session.*` (send, stop, restart, restart-all and the module's own tick) as a small service behind its own door, wrapping the pure core of head 1, with the kit rows: an instance changing its own session is refused, every word is `human_only` and `ai_access = "no"`, the stage is never written by a record word. Part a (this head) declares the sheet and the words as data only; the service waits for the host's native route (CUT-object-layer D1) and C2's patch table.
+- [ ] German texts of the module (`texts/de.mf2`): helper translation, card.
