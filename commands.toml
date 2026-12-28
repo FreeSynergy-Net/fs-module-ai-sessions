@@ -18,7 +18,7 @@ host = ">= 0.4"
 requires = [{ "module" = "person", "required" = true, "at_least" = "0.7.0" }]
 
 [[kinds]]
-kind = "ai-sessions"
+kind = "ai-session"
 ai_access = "no"
 object = "AiSession"
 extends = ["Object"]
@@ -39,7 +39,6 @@ capability = "ai-session.send"
 object = "AiSession"
 activity = "Update"
 human_only = true
-ai_access = "no"
 call = "FormSource.invoke"
 label = "ai-sessions.cmd.send"
 access = "write"
@@ -63,7 +62,6 @@ capability = "ai-session.stop"
 object = "AiSession"
 activity = "Update"
 human_only = true
-ai_access = "no"
 call = "FormSource.invoke"
 label = "ai-sessions.cmd.stop"
 access = "write"
@@ -80,7 +78,6 @@ capability = "ai-session.restart"
 object = "AiSession"
 activity = "Update"
 human_only = true
-ai_access = "no"
 call = "FormSource.invoke"
 label = "ai-sessions.cmd.restart"
 access = "write"
@@ -97,7 +94,6 @@ capability = "ai-session.restart-all"
 object = "AiSession"
 activity = "Update"
 human_only = true
-ai_access = "no"
 call = "FormSource.invoke"
 label = "ai-sessions.cmd.restart-all"
 access = "write"
