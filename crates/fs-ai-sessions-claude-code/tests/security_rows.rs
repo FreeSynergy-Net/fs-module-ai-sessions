@@ -44,6 +44,7 @@ fn the_argument_list_of_a_turn_is_this_and_nothing_else() {
 #[test]
 fn no_flag_that_opens_a_door_is_ever_built() {
     assert_eq!(FIXED.len(), 12);
+    assert_eq!(FORBIDDEN.len(), 10);
     let args = turn_arguments("m", Some("abcdefgh")).unwrap();
     for forbidden in FORBIDDEN {
         assert!(!args.iter().any(|a| a == forbidden), "{forbidden}");

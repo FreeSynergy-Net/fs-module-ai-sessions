@@ -30,13 +30,17 @@ pub const FIXED: [&str; 12] = [
 ];
 
 /// The flags that must never appear: each opens a door this bridge keeps shut.
-pub const FORBIDDEN: [&str; 6] = [
+pub const FORBIDDEN: [&str; 10] = [
     "--mcp-config",
     "--allowedTools",
     "--allowed-tools",
     "--dangerously-skip-permissions",
     "--add-dir",
     "--permission-prompt-tool",
+    "--settings",
+    "--plugin-dir",
+    "--agents",
+    "--allow-dangerously-skip-permissions",
 ];
 
 fn model_ok(model: &str) -> bool {
