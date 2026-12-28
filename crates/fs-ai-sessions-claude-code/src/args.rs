@@ -9,7 +9,7 @@
 pub enum ArgumentRefusal {
     /// The model name is empty, starts with `-`, or holds a character outside letters, digits, `.`, `-`, `_`, `:`, `[`, `]`.
     BadModel,
-    /// The session value is not 8 to 64 characters of letters, digits and `-`.
+    /// The session value is not 8 to 64 characters of letters, digits and `-`, or it starts with `-`.
     BadSession,
 }
 
@@ -50,6 +50,7 @@ fn model_ok(model: &str) -> bool {
 
 fn session_ok(session: &str) -> bool {
     (8..=64).contains(&session.len())
+        && !session.starts_with('-')
         && session
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || c == '-')
