@@ -5,8 +5,8 @@
 # create, update or delete word, and every field is read-only.
 # The natives (own namespace `ai-session.*`, a small service behind its own door, CUT-object-layer D1) are DECLARED here and built in the
 # next part (card): send, restart, restart-all, stop, and the module's own timer tick. Every one of them is `human_only` (a holder's command;
-# an instance never changes its own session, role or rights: answer 90, cut section 5 line 1) and `ai_access = "no"` (the ceiling of the
-# MCP bridge: no AI call reaches them).
+# an instance never changes its own session, role or rights: answer 90, cut section 5 line 1). The MCP ceiling `ai_access = "no"` is set on the KIND
+# (the only place the readers know it); the door rule covers every word of the kind.
 module = "ai-sessions"
 contract = "ai-sessions"
 contract_version = "0.1.0"
