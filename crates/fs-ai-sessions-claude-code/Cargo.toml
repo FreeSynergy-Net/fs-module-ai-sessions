@@ -1,0 +1,12 @@
+[package]
+name = "fs-ai-sessions-claude-code"
+description = "FreeSynergy module ai-sessions: the Claude Code bridge (subscription path), a text-only transport over the installed `claude` in print mode; it opens no seat and offers no tool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+serde_json = "1"
