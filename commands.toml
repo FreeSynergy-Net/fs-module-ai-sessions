@@ -3,7 +3,7 @@
 # A session record is READ through the host (`records.read`); NOTHING writes it through a record word: the state changes only through the
 # native words below, because a state is not a field a person edits (the host would let any holder of the record edit it). So the kind has no
 # create, update or delete word, and every field is read-only.
-# The natives (own namespace `ai-session.*`, a small service behind its own door, CUT-object-layer D1) are DECLARED here and built in the
+# The natives (own namespace `ai-sessions.*`, a small service behind its own door, CUT-object-layer D1) are DECLARED here and built in the
 # next part (card): send, restart, restart-all, stop, and the module's own timer tick. Every one of them is `human_only` (a holder's command;
 # an instance never changes its own session, role or rights: answer 90, cut section 5 line 1). The MCP ceiling `ai_access = "no"` is set on the KIND
 # (the only place the readers know it); the door rule covers every word of the kind.
@@ -35,7 +35,7 @@ field = [
 ]
 
 [[commands]]
-capability = "ai-session.send"
+capability = "ai-sessions.send"
 object = "AiSession"
 activity = "Update"
 human_only = true
@@ -58,7 +58,7 @@ label = "ai-sessions.message"
 order = 2
 
 [[commands]]
-capability = "ai-session.stop"
+capability = "ai-sessions.stop"
 object = "AiSession"
 activity = "Update"
 human_only = true
@@ -74,7 +74,7 @@ label = "ai-sessions.instance"
 order = 1
 
 [[commands]]
-capability = "ai-session.restart"
+capability = "ai-sessions.restart"
 object = "AiSession"
 activity = "Update"
 human_only = true
@@ -90,7 +90,7 @@ label = "ai-sessions.instance"
 order = 1
 
 [[commands]]
-capability = "ai-session.restart-all"
+capability = "ai-sessions.restart-all"
 object = "AiSession"
 activity = "Update"
 human_only = true
