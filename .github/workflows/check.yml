@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@93c789bece98968e175382d1032dc14618f5348f
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@461f1f50b9358e3eb4f8d6202eba8322aadc7bd2
     # (more, optional)
     #   working-directory: "."
     #   apt-packages: "libssl-dev"
