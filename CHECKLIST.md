@@ -12,3 +12,4 @@ This repo is the module that runs AI sessions: state machine, restart, automatic
 
 Prepared with the help of an AI assistant (Claude).
 - [ ] First landing: standard files (check, release and windows callers, `.fs` manifest, the standard check) are the first-landing step of the tool; this head adds the code only.
+- [ ] 01.01.2027 Old stock of the gate `frozen-dependency` (data/gate-stock.toml of fs-tool-release, repository_id 1491461852): this repo depends on crates of frozen repos and the list allows exactly these places (it may only shrink): fs-kernel-types: fs-kernel-types. Move each dependency to the crate that replaced the frozen one; when a place is gone the gate prints GONE and the entry is struck in a tool head. A NEW dependency on a frozen repo is red.
