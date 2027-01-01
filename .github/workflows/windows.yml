@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   windows:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/_windows-check.yml@93c789bece98968e175382d1032dc14618f5348f
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/_windows-check.yml@f5fc018c6a1618b49bc55f93e2bdadcbc0891990
     with:
       cache: ${{ github.event_name != 'workflow_dispatch' || inputs.cache }} # push: cache on; by hand: the input above
     #   (more, optional)
